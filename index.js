@@ -7,6 +7,11 @@ if (!city) {
   process.exit(1);
 }
 
+if (!config.weatherApiKey) {
+  console.log("Ошибка: WEATHER_API_KEY не задан.");
+  process.exit(1);
+}
+
 const url = `http://api.weatherstack.com/current?access_key=${config.weatherApiKey}&query=${city}`;
 
 const request = http.get(url, (response) => {
